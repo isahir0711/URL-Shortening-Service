@@ -133,22 +133,14 @@ namespace ShortURL.Services
             };
 
             _context.Add<SUrl>(model);
-
-            var id = await _context.SaveChangesAsync();
-
-            var lookup = await _context.Urls.FindAsync(id);
-
-            if (lookup is null)
-            {
-                return null;
-            }
+            await _context.SaveChangesAsync();
 
             var dto = new ShortURLDTO()
             {
-                ShortCode = lookup.ShortCode,
-                CreatedAt = lookup.CreatedAt,
-                UpdatedAt = lookup.UpdatedAt,
-                Url = lookup.Url
+                ShortCode = model.ShortCode,
+                CreatedAt = model.CreatedAt,
+                UpdatedAt = model.UpdatedAt,
+                Url = model.Url
             };
 
             return dto;

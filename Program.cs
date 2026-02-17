@@ -53,7 +53,7 @@ app.MapGet("/shorten/{code}", async (string code, [FromServices] IUrlInterface _
         return Results.BadRequest();
     }
 
-    return Results.Ok(dto);
+    return Results.Redirect(dto.Url);
 });
 
 app.MapPut("/shorten/{code}", async ([FromBody] NewUrlDTO dto, string code, [FromServices] IUrlInterface _service) =>
